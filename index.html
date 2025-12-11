@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miniapp Activity - Prototype Mockup</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 414px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        .screen {
+            min-height: 896px;
+            padding: 20px;
+            padding-bottom: 80px;
+            background: white;
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        .screen.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .back-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 5px 10px;
+            margin-right: 10px;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 30px;
+            text-align: center;
+            flex: 1;
+        }
+        h2 {
+            color: #667eea;
+            font-size: 20px;
+            margin: 20px 0 15px;
+        }
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+            margin: 10px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        .btn:active {
+            transform: translateY(0);
+        }
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+        .btn-success {
+            background: #10b981;
+        }
+        .btn-danger {
+            background: #ef4444;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #667eea;
+            color: #667eea;
+        }
+        .connection-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 2px solid #e5e5e5;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .connection-item:hover {
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+        .connection-item.connected {
+            border-color: #10b981;
+            background: #f0fdf4;
+        }
+        .icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            background: #667eea;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+        }
+        .icon.strava { background: #fc4c02; }
+        .icon.garmin { background: #007cc3; }
+        .icon.apple { background: #000; }
+        .icon.samsung { background: #1428a0; }
+        .status {
+            margin-left: auto;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .status.connected {
+            background: #10b981;
+            color: white;
+        }
+        .status.disconnected {
+            background: #e5e5e5;
+            color: #666;
+        }
+        .event-card {
+            border-left: 4px solid #667eea;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .event-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+        .event-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 10px;
+        }
+        .event-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+        .event-date {
+            font-size: 12px;
+            color: #666;
+        }
+        .event-rules {
+            font-size: 14px;
+            color: #666;
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 5px;
+        }
+        .badge.active {
+            background: #10b981;
+            color: white;
+        }
+        .badge.upcoming {
+            background: #f59e0b;
+            color: white;
+        }
+        .badge.ended {
+            background: #6b7280;
+            color: white;
+        }
+        .leaderboard {
+            margin-top: 20px;
+        }
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #e5e5e5;
+        }
+        .rank {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #667eea;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        .rank.gold { background: #fbbf24; }
+        .rank.silver { background: #9ca3af; }
+        .rank.bronze { background: #d97706; }
+        .user-info {
+            flex: 1;
+        }
+        .user-name {
+            font-weight: 600;
+            color: #333;
+        }
+        .user-stats {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .tab-bar {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 414px;
+            max-width: 100%;
+            background: white;
+            border-top: 1px solid #e5e5e5;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            z-index: 100;
+        }
+        .tab-item {
+            text-align: center;
+            color: #666;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            padding: 5px;
+            border-radius: 8px;
+        }
+        .tab-item:hover {
+            background: #f5f5f5;
+        }
+        .tab-item.active {
+            color: #667eea;
+        }
+        .tab-icon {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        .loading {
+            text-align: center;
+            padding: 40px;
+        }
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .progress-bar {
+            background: #e5e5e5;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+        .progress-fill {
+            background: #10b981;
+            height: 100%;
+            transition: width 0.3s;
+        }
+        .activity-item {
+            padding: 15px;
+            border-bottom: 1px solid #e5e5e5;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .activity-item:hover {
+            background: #f9f9f9;
+        }
+        .activity-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 8px;
+        }
+        .activity-name {
+            font-weight: 600;
+            color: #333;
+            flex: 1;
+        }
+        .activity-date {
+            font-size: 12px;
+            color: #666;
+        }
+        .activity-stats {
+            display: flex;
+            gap: 15px;
+            font-size: 14px;
+            color: #666;
+        }
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .profile-header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: white;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: #667eea;
+        }
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #e5e5e5;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .menu-item:hover {
+            background: #f9f9f9;
+        }
+        .menu-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 20px;
+        }
+        .menu-text {
+            flex: 1;
+            font-weight: 500;
+        }
+        .menu-arrow {
+            color: #999;
+        }
+        .chart-placeholder {
+            height: 200px;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e5e5e5 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            margin: 20px 0;
+        }
+        .success-message {
+            background: #f0fdf4;
+            border: 2px solid #10b981;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .success-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        .oauth-info {
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .oauth-info h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .oauth-info p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+        .empty-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Screen 0: Splash/Loading -->
+        <div class="screen active" id="screen-splash">
+            <div class="loading">
+                <div class="spinner"></div>
+                <h2 style="color: #667eea;">Activity Tracker</h2>
+                <p style="color: #666; margin-top: 10px;">Đang tải...</p>
+            </div>
+        </div>
+
+        <!-- Screen 1: Dashboard/Home -->
+        <div class="screen" id="screen-home">
+            <h1>Activity Tracker</h1>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Tổng Quãng Đường</div>
+                    <div class="stat-value">125.5</div>
+                    <div class="stat-label">km</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Số Hoạt Động</div>
+                    <div class="stat-value">42</div>
+                    <div class="stat-label">activities</div>
+                </div>
+            </div>
+
+            <h2>Kết Nối Thiết Bị</h2>
+            <div class="connection-item connected" data-device="strava">
+                <div class="icon strava">S</div>
+                <div style="flex: 1;">
+                    <div style="font-weight: 600;">Strava</div>
+                    <div style="font-size: 12px; color: #666;">Đã kết nối</div>
+                </div>
+                <div class="status connected">Đã kết nối</div>
+            </div>
+            <div class="connection-item" data-device="garmin">
+                <div class="icon garmin">G</div>
+                <div style="flex: 1;">
+                    <div style="font-weight: 600;">Garmin</div>
+                    <div style="font-size: 12px; color: #666;">Chưa kết nối</div>
+                </div>
+                <div class="status disconnected">Kết nối</div>
+            </div>
+            <div class="connection-item" data-device="apple">
+                <div class="icon apple">🍎</div>
+                <div style="flex: 1;">
+                    <div style="font-weight: 600;">Apple Watch</div>
+                    <div style="font-size: 12px; color: #666;">Chưa kết nối</div>
+                </div>
+                <div class="status disconnected">Kết nối</div>
+            </div>
+            <div class="connection-item" data-device="samsung">
+                <div class="icon samsung">S</div>
+                <div style="flex: 1;">
+                    <div style="font-weight: 600;">Samsung Health</div>
+                    <div style="font-size: 12px; color: #666;">Chưa kết nối</div>
+                </div>
+                <div class="status disconnected">Kết nối</div>
+            </div>
+
+            <button class="btn" onclick="showScreen('screen-sync')">Đồng Bộ Hoạt Động</button>
+        </div>
+
+        <!-- Screen 2: Connect Device -->
+        <div class="screen" id="screen-connect">
+            <div class="header">
+                <button class="back-btn" onclick="showScreen('screen-home')">←</button>
+                <h1 style="margin: 0; flex: 1;">Kết Nối Thiết Bị</h1>
+            </div>
+            
+            <div id="connect-content">
+                <div class="oauth-info">
+                    <h3 id="connect-device-name">Strava</h3>
+                    <p id="connect-device-desc">Kết nối với Strava để đồng bộ hoạt động của bạn tự động. Chúng tôi sẽ truy cập dữ liệu hoạt động của bạn từ Strava.</p>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 15px;">Quyền truy cập</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="padding: 8px 0; display: flex; align-items: center;">
+                            <span style="margin-right: 10px;">✓</span>
+                            Đọc thông tin hoạt động
+                        </li>
+                        <li style="padding: 8px 0; display: flex; align-items: center;">
+                            <span style="margin-right: 10px;">✓</span>
+                            Đồng bộ dữ liệu tự động
+                        </li>
+                        <li style="padding: 8px 0; display: flex; align-items: center;">
+                            <span style="margin-right: 10px;">✓</span>
+                            Xem thống kê hoạt động
+                        </li>
+                    </ul>
+                </div>
+
+                <button class="btn" onclick="connectDevice()">Kết Nối</button>
+                <button class="btn btn-secondary" onclick="showScreen('screen-home')">Hủy</button>
+            </div>
+
+            <div id="connect-loading" style="display: none;">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Đang kết nối...</p>
+                </div>
+            </div>
+
+            <div id="connect-success" style="display: none;">
+                <div class="success-message">
+                    <div class="success-icon">✓</div>
+                    <h3>Kết nối thành công!</h3>
+                    <p>Thiết bị của bạn đã được kết nối. Bạn có thể bắt đầu đồng bộ hoạt động.</p>
+                    <button class="btn" onclick="showScreen('screen-home')" style="margin-top: 15px;">Quay lại</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 3: Sync Activities -->
+        <div class="screen" id="screen-sync">
+            <div class="header">
+                <button class="back-btn" onclick="showScreen('screen-home')">←</button>
+                <h1 style="margin: 0; flex: 1;">Đồng Bộ Hoạt Động</h1>
+            </div>
+
+            <div id="sync-content">
+                <div class="card">
+                    <h3 style="margin-bottom: 15px;">Thiết bị đã kết nối</h3>
+                    <div class="connection-item connected">
+                        <div class="icon strava">S</div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 600;">Strava</div>
+                            <div style="font-size: 12px; color: #666;">Đã kết nối</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 15px;">Tùy chọn đồng bộ</h3>
+                    <label style="display: flex; align-items: center; padding: 10px 0; cursor: pointer;">
+                        <input type="checkbox" checked style="margin-right: 10px; width: 20px; height: 20px;">
+                        <span>Đồng bộ tất cả hoạt động</span>
+                    </label>
+                    <label style="display: flex; align-items: center; padding: 10px 0; cursor: pointer;">
+                        <input type="checkbox" style="margin-right: 10px; width: 20px; height: 20px;">
+                        <span>Chỉ đồng bộ hoạt động trong 30 ngày gần nhất</span>
+                    </label>
+                </div>
+
+                <button class="btn" onclick="startSync()">Bắt Đầu Đồng Bộ</button>
+            </div>
+
+            <div id="sync-progress" style="display: none;">
+                <div class="card">
+                    <h3 style="margin-bottom: 15px;">Đang đồng bộ...</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="sync-progress-bar" style="width: 0%;"></div>
+                    </div>
+                    <p style="text-align: center; margin-top: 10px; color: #666;" id="sync-status">Đang tải dữ liệu...</p>
+                </div>
+            </div>
+
+            <div id="sync-success" style="display: none;">
+                <div class="success-message">
+                    <div class="success-icon">✓</div>
+                    <h3>Đồng bộ thành công!</h3>
+                    <p id="sync-result-text">Đã đồng bộ 15 hoạt động mới.</p>
+                    <button class="btn" onclick="showScreen('screen-activities')" style="margin-top: 15px;">Xem Hoạt Động</button>
+                    <button class="btn btn-secondary" onclick="showScreen('screen-home')" style="margin-top: 10px;">Quay lại</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 4: Events List -->
+        <div class="screen" id="screen-events">
+            <h1>Sự Kiện</h1>
+            
+            <div class="card event-card" onclick="showScreen('screen-event-detail')">
+                <div class="event-header">
+                    <div>
+                        <div class="event-title">Marathon Tháng 12</div>
+                        <div class="event-date">01/12/2024 - 31/12/2024</div>
+                    </div>
+                    <span class="badge active">Đang diễn ra</span>
+                </div>
+                <div class="event-rules">
+                    <strong>Thể lệ:</strong> Chạy bộ, tối thiểu 5km/ngày, tổng 100km trong tháng
+                </div>
+                <button class="btn btn-success" onclick="event.stopPropagation(); showScreen('screen-join-event')">Tham Gia</button>
+            </div>
+
+            <div class="card event-card" onclick="showScreen('screen-event-detail')">
+                <div class="event-header">
+                    <div>
+                        <div class="event-title">Cycling Challenge</div>
+                        <div class="event-date">15/01/2025 - 15/02/2025</div>
+                    </div>
+                    <span class="badge upcoming">Sắp diễn ra</span>
+                </div>
+                <div class="event-rules">
+                    <strong>Thể lệ:</strong> Đạp xe, tổng 500km trong 1 tháng
+                </div>
+                <button class="btn" onclick="event.stopPropagation(); showScreen('screen-event-detail')">Xem Chi Tiết</button>
+            </div>
+
+            <div class="card event-card">
+                <div class="event-header">
+                    <div>
+                        <div class="event-title">Swimming Week</div>
+                        <div class="event-date">01/11/2024 - 07/11/2024</div>
+                    </div>
+                    <span class="badge ended">Đã kết thúc</span>
+                </div>
+                <div class="event-rules">
+                    <strong>Thể lệ:</strong> Bơi lội, tối thiểu 1km/ngày
+                </div>
+                <button class="btn btn-secondary">Xem Kết Quả</button>
+            </div>
+        </div>
+
+        <!-- Screen 5: Join Event -->
+        <div class="screen" id="screen-join-event">
+            <div class="header">
+                <button class="back-btn" onclick="showScreen('screen-events')">←</button>
+                <h1 style="margin: 0; flex: 1;">Tham Gia Sự Kiện</h1>
+            </div>
+
+            <div class="card">
+                <div class="event-header">
+                    <div>
+                        <div class="event-title">Marathon Tháng 12</div>
+                        <div class="event-date">01/12/2024 - 31/12/2024</div>
+                    </div>
+                    <span class="badge active">Đang diễn ra</span>
+                </div>
+                <div class="event-rules" style="margin-top: 15px;">
+                    <strong>Thể lệ tham gia:</strong><br><br>
+                    • Loại hoạt động: Chạy bộ<br>
+                    • Tối thiểu: 5km/ngày<br>
+                    • Mục tiêu: 100km trong tháng<br>
+                    • Thời gian: 01/12/2024 - 31/12/2024<br><br>
+                    <strong>Lưu ý:</strong> Hoạt động của bạn sẽ được tự động ghi nhận khi đồng bộ từ thiết bị đã kết nối.
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 style="margin-bottom: 15px;">Thiết bị đã kết nối</h3>
+                <div class="connection-item connected">
+                    <div class="icon strava">S</div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600;">Strava</div>
+                        <div style="font-size: 12px; color: #666;">Sẵn sàng đồng bộ</div>
+                    </div>
+                    <div class="status connected">✓</div>
+                </div>
+            </div>
+
+            <button class="btn btn-success" onclick="joinEvent()">Xác Nhận Tham Gia</button>
+            <button class="btn btn-secondary" onclick="showScreen('screen-events')">Hủy</button>
+        </div>
+
+        <!-- Screen 6: Event Detail & Leaderboard -->
+        <div class="screen" id="screen-event-detail">
+            <div class="header">
+                <button class="back-btn" onclick="showScreen('screen-events')">←</button>
+                <h1 style="margin: 0; flex: 1;">Marathon Tháng 12</h1>
+            </div>
+            
+            <div class="card">
+                <div class="event-header">
+                    <div>
+                        <div class="event-title">Thông Tin Sự Kiện</div>
+                        <div class="event-date">01/12/2024 - 31/12/2024</div>
+                    </div>
+                    <span class="badge active">Đang tham gia</span>
+                </div>
+                <div class="event-rules" style="margin-top: 15px;">
+                    <strong>Thể lệ:</strong><br>
+                    • Loại hoạt động: Chạy bộ<br>
+                    • Tối thiểu: 5km/ngày<br>
+                    • Mục tiêu: 100km trong tháng<br>
+                    • Đã hoàn thành: 75.5km / 100km
+                </div>
+                <div style="margin-top: 15px;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 75.5%;"></div>
+                    </div>
+                    <div style="text-align: center; margin-top: 5px; font-size: 14px; color: #666;">75.5%</div>
+                </div>
+            </div>
+
+            <h2>Bảng Xếp Hạng</h2>
+            <div class="leaderboard">
+                <div class="leaderboard-item">
+                    <div class="rank gold">1</div>
+                    <div class="user-info">
+                        <div class="user-name">Nguyễn Văn A</div>
+                        <div class="user-stats">125.5 km • 42 activities</div>
+                    </div>
+                </div>
+                <div class="leaderboard-item">
+                    <div class="rank silver">2</div>
+                    <div class="user-info">
+                        <div class="user-name">Trần Thị B</div>
+                        <div class="user-stats">118.2 km • 38 activities</div>
+                    </div>
+                </div>
+                <div class="leaderboard-item">
+                    <div class="rank bronze">3</div>
+                    <div class="user-info">
+                        <div class="user-name">Lê Văn C</div>
+                        <div class="user-stats">112.8 km • 35 activities</div>
+                    </div>
+                </div>
+                <div class="leaderboard-item" style="background: #f0fdf4;">
+                    <div class="rank">15</div>
+                    <div class="user-info">
+                        <div class="user-name">Bạn</div>
+                        <div class="user-stats">75.5 km • 28 activities</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 7: Activities List -->
+        <div class="screen" id="screen-activities">
+            <div class="header">
+                <button class="back-btn" onclick="showScreen('screen-home')">←</button>
+                <h1 style="margin: 0; flex: 1;">Hoạt Động</h1>
+            </div>
+
+            <div class="activity-item" onclick="showScreen('screen-activity-detail')">
+                <div class="activity-header">
+                    <div class="activity-name">Morning Run</div>
+                    <div class="activity-date">20/12/2024</div>
+                </div>
+                <div class="activity-stats">
+                    <div class="stat-item">🏃 8.5 km</div>
+                    <div class="stat-item">⏱️ 45 phút</div>
+                    <div class="stat-item">🔥 450 cal</div>
+                </div>
+            </div>
+
+            <div class="activity-item" onclick="showScreen('screen-activity-detail')">
+                <div class="activity-header">
+                    <div class="activity-name">Evening Jog</div>
+                    <div class="activity-date">19/12/2024</div>
+                </div>
+                <div class="activity-stats">
+                    <div class="stat-item">🏃 5.2 km</div>
+                    <div class="stat-item">⏱️ 32 phút</div>
+                    <div class="stat-item">🔥 280 cal</div>
+                </div>
+            </div>
+
+            <div class="activity-item" onclick="showScreen('screen-activity-detail')">
+                <div class="activity-header">
+                    <div class="activity-name">Long Run</div>
+                    <div class="activity-date">18/12/2024</div>
+                </div>
+                <div class="activity-stats">
+                    <div class="stat-item">🏃 12.8 km</div>
+                    <div class="stat-item">⏱️ 1h 15 phút</div>
+                    <div class="stat-item">🔥 680 cal</div>
+                </div>
+            </div>
+
+            <div class="activity-item" onclick="showScreen('screen-activity-detail')">
+                <div class="activity-header">
+                    <div class="activity-name">Cycling</div>
+                    <div class="activity-date">17/12/2024</div>
+                </div>
+                <div class="activity-stats">
+                    <div class="stat-item">🚴 25.3 km</div>
+                    <div class="stat-item">⏱️ 1h 30 phút</div>
+                    <div class="stat-item">🔥 520 cal</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 8: Activity Detail -->
+        <div class="screen" id="screen-activity-detail">
+            <div class="header">
+                <button class="back-btn" onclick="showScreen('screen-activities')">←</button>
+                <h1 style="margin: 0; flex: 1;">Chi Tiết Hoạt Động</h1>
+            </div>
+
+            <div class="card">
+                <h2 style="margin-bottom: 15px;">Morning Run</h2>
+                <div style="color: #666; margin-bottom: 20px;">20/12/2024, 06:30 AM</div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Quãng Đường</div>
+                        <div class="stat-value">8.5</div>
+                        <div class="stat-label">km</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Thời Gian</div>
+                        <div class="stat-value">45</div>
+                        <div class="stat-label">phút</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Tốc Độ TB</div>
+                        <div class="stat-value">5:18</div>
+                        <div class="stat-label">min/km</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Calories</div>
+                        <div class="stat-value">450</div>
+                        <div class="stat-label">kcal</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #e5e5e5;">
+                    <h3 style="margin-bottom: 10px;">Thông tin bổ sung</h3>
+                    <div style="display: flex; justify-content: space-between; padding: 8px 0;">
+                        <span>Nhịp tim trung bình</span>
+                        <strong>145 bpm</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 8px 0;">
+                        <span>Độ cao</span>
+                        <strong>+120m</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 8px 0;">
+                        <span>Nguồn</span>
+                        <strong>Strava</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 9: Statistics -->
+        <div class="screen" id="screen-statistics">
+            <h1>Thống Kê</h1>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Tổng Quãng Đường</div>
+                    <div class="stat-value">125.5</div>
+                    <div class="stat-label">km</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Số Hoạt Động</div>
+                    <div class="stat-value">42</div>
+                    <div class="stat-label">activities</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Tổng Thời Gian</div>
+                    <div class="stat-value">28.5</div>
+                    <div class="stat-label">giờ</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Calories</div>
+                    <div class="stat-value">8.2K</div>
+                    <div class="stat-label">kcal</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 style="margin-bottom: 15px;">Hoạt Động Theo Tuần</h3>
+                <div class="chart-placeholder">
+                    📊 Biểu đồ hoạt động
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 style="margin-bottom: 15px;">Phân Loại Hoạt Động</h3>
+                <div style="margin-top: 15px;">
+                    <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #e5e5e5;">
+                        <span>🏃 Chạy bộ</span>
+                        <strong>28 hoạt động</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #e5e5e5;">
+                        <span>🚴 Đạp xe</span>
+                        <strong>10 hoạt động</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 10px 0;">
+                        <span>🏊 Bơi lội</span>
+                        <strong>4 hoạt động</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 10: Profile -->
+        <div class="screen" id="screen-profile">
+            <div class="profile-header">
+                <div class="avatar">👤</div>
+                <h2 style="color: white; margin-bottom: 5px;">Nguyễn Văn A</h2>
+                <p style="color: rgba(255,255,255,0.9);">nguyenvana@example.com</p>
+            </div>
+
+            <div class="card">
+                <div class="menu-item" onclick="showScreen('screen-activities')">
+                    <div class="menu-icon">📋</div>
+                    <div class="menu-text">Hoạt Động Của Tôi</div>
+                    <div class="menu-arrow">→</div>
+                </div>
+                <div class="menu-item" onclick="showScreen('screen-statistics')">
+                    <div class="menu-icon">📊</div>
+                    <div class="menu-text">Thống Kê</div>
+                    <div class="menu-arrow">→</div>
+                </div>
+                <div class="menu-item" onclick="showScreen('screen-connect')">
+                    <div class="menu-icon">🔗</div>
+                    <div class="menu-text">Quản Lý Kết Nối</div>
+                    <div class="menu-arrow">→</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-icon">⚙️</div>
+                    <div class="menu-text">Cài Đặt</div>
+                    <div class="menu-arrow">→</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-icon">ℹ️</div>
+                    <div class="menu-text">Giới Thiệu</div>
+                    <div class="menu-arrow">→</div>
+                </div>
+            </div>
+
+            <button class="btn btn-danger" style="margin-top: 20px;">Đăng Xuất</button>
+        </div>
+
+        <!-- Tab Bar -->
+        <div class="tab-bar">
+            <div class="tab-item active" onclick="switchTab(0)">
+                <div class="tab-icon">🏠</div>
+                <div>Trang chủ</div>
+            </div>
+            <div class="tab-item" onclick="switchTab(1)">
+                <div class="tab-icon">📅</div>
+                <div>Sự kiện</div>
+            </div>
+            <div class="tab-item" onclick="switchTab(2)">
+                <div class="tab-icon">📊</div>
+                <div>Thống kê</div>
+            </div>
+            <div class="tab-item" onclick="switchTab(3)">
+                <div class="tab-icon">👤</div>
+                <div>Cá nhân</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentDevice = '';
+        const tabScreens = ['screen-home', 'screen-events', 'screen-statistics', 'screen-profile'];
+
+        // Auto hide splash screen
+        setTimeout(() => {
+            showScreen('screen-home');
+        }, 1500);
+
+        function showScreen(screenId) {
+            // Hide all screens
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            
+            // Show target screen
+            const targetScreen = document.getElementById(screenId);
+            if (targetScreen) {
+                targetScreen.classList.add('active');
+            }
+        }
+
+        function switchTab(index) {
+            // Update tab bar
+            document.querySelectorAll('.tab-item').forEach((tab, i) => {
+                tab.classList.toggle('active', i === index);
+            });
+            
+            // Show corresponding screen
+            if (tabScreens[index]) {
+                showScreen(tabScreens[index]);
+            }
+        }
+
+        // Device connection handlers
+        document.querySelectorAll('.connection-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const device = this.dataset.device;
+                if (device) {
+                    currentDevice = device;
+                    const deviceNames = {
+                        'strava': 'Strava',
+                        'garmin': 'Garmin',
+                        'apple': 'Apple Health',
+                        'samsung': 'Samsung Health'
+                    };
+                    const deviceDescs = {
+                        'strava': 'Kết nối với Strava để đồng bộ hoạt động của bạn tự động. Chúng tôi sẽ truy cập dữ liệu hoạt động của bạn từ Strava.',
+                        'garmin': 'Kết nối với Garmin Connect để đồng bộ hoạt động từ thiết bị Garmin của bạn.',
+                        'apple': 'Kết nối với Apple Health để đồng bộ dữ liệu từ Apple Watch và iPhone của bạn.',
+                        'samsung': 'Kết nối với Samsung Health để đồng bộ dữ liệu từ thiết bị Samsung của bạn.'
+                    };
+                    
+                    document.getElementById('connect-device-name').textContent = deviceNames[device];
+                    document.getElementById('connect-device-desc').textContent = deviceDescs[device];
+                    showScreen('screen-connect');
+                }
+            });
+        });
+
+        function connectDevice() {
+            document.getElementById('connect-content').style.display = 'none';
+            document.getElementById('connect-loading').style.display = 'block';
+            
+            // Simulate OAuth flow
+            setTimeout(() => {
+                document.getElementById('connect-loading').style.display = 'none';
+                document.getElementById('connect-success').style.display = 'block';
+            }, 2000);
+        }
+
+        function startSync() {
+            document.getElementById('sync-content').style.display = 'none';
+            document.getElementById('sync-progress').style.display = 'block';
+            
+            let progress = 0;
+            const progressBar = document.getElementById('sync-progress-bar');
+            const statusText = document.getElementById('sync-status');
+            
+            const interval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress > 100) progress = 100;
+                
+                progressBar.style.width = progress + '%';
+                
+                if (progress < 30) {
+                    statusText.textContent = 'Đang tải dữ liệu từ Strava...';
+                } else if (progress < 60) {
+                    statusText.textContent = 'Đang xử lý hoạt động...';
+                } else if (progress < 90) {
+                    statusText.textContent = 'Đang lưu vào cơ sở dữ liệu...';
+                } else {
+                    statusText.textContent = 'Hoàn tất!';
+                }
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        document.getElementById('sync-progress').style.display = 'none';
+                        document.getElementById('sync-success').style.display = 'block';
+                        document.getElementById('sync-result-text').textContent = 'Đã đồng bộ 15 hoạt động mới từ Strava.';
+                    }, 500);
+                }
+            }, 300);
+        }
+
+        function joinEvent() {
+            // Show confirmation
+            if (confirm('Bạn có chắc chắn muốn tham gia sự kiện này?')) {
+                // Simulate API call
+                setTimeout(() => {
+                    alert('Tham gia sự kiện thành công! Hoạt động của bạn sẽ được tự động ghi nhận.');
+                    showScreen('screen-event-detail');
+                }, 1000);
+            }
+        }
+    </script>
+</body>
+</html>
